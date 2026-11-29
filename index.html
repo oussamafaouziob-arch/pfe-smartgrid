@@ -816,7 +816,7 @@ restoreRecent();
     } else if (level === 'ALERTE' || level === 'ATTENTION') {
       sev = level === 'ALERTE' ? 'bad' : 'warn';
       const what = d.eta_cause === 'courant' ? 'courant (20 A)' : 'température (80 °C)';
-      const eta = d.eta_min != null ? ' dans ≈ ' + Number(d.eta_min).toFixed(0) + ' min' : '';
+      const eta = d.eta_min != null ? (d.eta_min < 1 ? ' dans moins de 1 min' : ' dans ≈ ' + Number(d.eta_min).toFixed(0) + ' min') : '';
       diag = 'Tendance à la hausse : seuil de ' + what + ' estimé' + eta + '.';
       action = d.eta_cause === 'courant'
         ? 'Vérifier les charges connectées et répartir la charge avant le seuil.'
